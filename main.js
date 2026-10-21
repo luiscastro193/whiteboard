@@ -37,8 +37,8 @@ document.addEventListener('keydown', event => {
 
 if (!main.innerHTML) main.innerHTML = localStorage.getItem("whiteboard");
 
-await document.fonts.ready;
 main.oninput = setFactor;
+document.fonts.addEventListener('loadingdone', setFactor);
 new ResizeObserver(setFactor).observe(main);
 
 addEventListener('beforeprint', () => {
