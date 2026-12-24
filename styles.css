@@ -10,6 +10,7 @@ main {
 	position: fixed;
 	inset: var(--padding);
 	font-size: calc(var(--max-font-size) * var(--factor));
+	overflow: hidden;
 	overflow-wrap: normal;
 	line-break: auto;
 	-webkit-nbsp-mode: normal;
