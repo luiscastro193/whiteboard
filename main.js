@@ -9,8 +9,8 @@ function fits() {
 function setFactor() {
 	localStorage.setItem("whiteboard", main.innerHTML);
 	const text = [...main.childNodes].findLast(node => node.data && /[^\n]/.test(node.data));
-	const end = text?.data.match(/ *(?=\n*$)/);
-	text?.insertData(end.index, '\u00a0'.repeat(end[0].length));
+	const endSpaces = text?.data.match(/ *(?=\n*$)/);
+	text?.insertData(endSpaces.index, '\u00a0'.repeat(endSpaces[0].length));
 	let low = 0, high = 1, factor = 1;
 	
 	while (high - low > 1e-4) {
@@ -21,7 +21,7 @@ function setFactor() {
 	}
 	
 	main.style.setProperty('--factor', low);
-	text?.deleteData(end.index, end[0].length);
+	text?.deleteData(endSpaces.index, endSpaces[0].length);
 }
 
 document.addEventListener('touchstart', event => {
