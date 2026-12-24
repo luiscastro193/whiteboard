@@ -8,19 +8,20 @@ function fits() {
 
 function setFactor() {
 	localStorage.setItem("whiteboard", main.innerHTML);
-	let factor = 1;
-	main.style.setProperty('--factor', factor);
-	if (fits()) return;
-	let low = 0, high = 1;
+	const text = main.lastChild;
+	const spaces = text?.data?.match(/ *$/)[0].length;
+	if (spaces) text.insertData(text.length - spaces, '\u00a0'.repeat(spaces));
+	let low = 0, high = 1, factor = 1;
 	
 	while (high - low > 1e-4) {
-		factor = (low + high) / 2;
 		main.style.setProperty('--factor', factor);
 		if (fits()) low = factor;
 		else high = factor;
+		factor = (low + high) / 2;
 	}
 	
 	main.style.setProperty('--factor', low);
+	if (spaces) text.deleteData(text.length - 2 * spaces, spaces);
 }
 
 document.addEventListener('touchstart', event => {
